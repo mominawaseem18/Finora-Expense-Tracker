@@ -1555,7 +1555,10 @@ function HelpCenterPage() {
 }
 
 export default function ExpenseTracker() {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const API_URL =
+    typeof window !== "undefined" && window.location.port === "8888"
+      ? "/api/expenses"
+      : "http://localhost:5000/api/expenses";
   console.log("API URL:", API_URL);
 
   const [transactions, setTransactions] = useState([]);
